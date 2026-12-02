@@ -22,7 +22,7 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/': { prerender: true }
+    '/': { redirect: '/pokemon' }
   },
 
   compatibilityDate: '2026-06-30',

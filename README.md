@@ -1,64 +1,124 @@
-# Nuxt Starter Template
+# Pokémon Explorer
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+A Nuxt application for browsing Pokémon data from the [PokéAPI](https://pokeapi.co/).
+The app provides a searchable Pokémon table, type filters, and a detail page with
+sprites, type information, and evolution stages.
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+## Features
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+- Browse Pokémon in a paginated table
+- Display Pokémon ID, name, artwork, and types
+- Search by Pokémon name or ID
+- Filter by one or more Pokémon types
+- Debounce text search input to reduce unnecessary requests
+- Apply type filters when the Search button is submitted
+- Preserve active search filters in the URL
+- Load additional Pokémon on demand
+- Open a detail page at `/pokemon/:name`
+- Show official artwork, pixel sprites, base stats, and evolution stages
+- Theme-aware light and dark mode
+- Responsive layout with a custom Pokémon-themed header
+- Cached detail and type requests with limited API concurrency
 
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png" width="830" height="466">
-  </picture>
-</a>
+## Tech Stack
 
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
+- Nuxt 4
+- Vue 3
+- Nuxt UI
+- Tailwind CSS
+- TypeScript
+- PokéAPI
+- pnpm
 
-## Quick Start
+## Requirements
 
-```bash [Terminal]
-npm create nuxt@latest -- -t ui
-```
-
-## Deploy your own
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
+- Node.js 20 or newer
+- pnpm 12 or newer
 
 ## Setup
 
-Make sure to install the dependencies:
+Install dependencies:
 
 ```bash
 pnpm install
 ```
 
-## Development Server
+The application uses `https://pokeapi.co/api/v2` by default. To use another
+PokéAPI-compatible endpoint, set the public runtime configuration value:
 
-Start the development server on `http://localhost:3000`:
+```bash
+NUXT_PUBLIC_POKEAPI_URL=https://pokeapi.co/api/v2
+```
+
+## Development
+
+Start the development server:
 
 ```bash
 pnpm dev
 ```
 
-## Production
+Open [http://localhost:3000/pokemon](http://localhost:3000/pokemon).
 
-Build the application for production:
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Create a production build |
+| `pnpm preview` | Preview the production build locally |
+| `pnpm typecheck` | Run Nuxt and TypeScript type checking |
+| `pnpm lint` | Run ESLint across the project |
+
+## Docker
+
+Build and start the production container with Docker Compose:
 
 ```bash
-pnpm build
+docker compose up --build
 ```
 
-Locally preview production build:
+Open [http://localhost:3000/pokemon](http://localhost:3000/pokemon).
+
+To use a different PokéAPI-compatible endpoint, set the environment variable
+when starting Compose:
 
 ```bash
-pnpm preview
+NUXT_PUBLIC_POKEAPI_URL=https://pokeapi.co/api/v2 docker compose up --build
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Stop the container with:
 
-## Renovate integration
+```bash
+docker compose down
+```
 
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
+## Project Structure
+
+```text
+app/
+├── components/
+│   ├── PokemonSearch.vue       # Search input and type filters
+│   ├── PokemonTable.vue        # Pokémon results table
+│   └── PokemonTypeBadge.vue    # Shared type badge
+├── composables/
+│   └── usePokemonList.ts       # API loading, caching, pagination, and search
+├── pages/
+│   └── pokemon/
+│       ├── index.vue            # Pokémon list page
+│       └── [name].vue           # Pokémon detail page
+└── assets/
+    └── css/main.css             # Global styles and scrollbar theme
+```
+
+## API Usage
+
+The app uses the following PokéAPI resources:
+
+- `/pokemon` for the Pokémon list
+- `/pokemon/:name` for Pokémon details
+- `/type/:type` for type-based filtering
+- Species and evolution-chain endpoints for the detail page
+
+Detailed Pokémon requests are cached during the page session, and requests are
+processed with a concurrency limit to avoid sending a large burst of requests.
